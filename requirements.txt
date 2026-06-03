@@ -1,0 +1,36 @@
+# Agent layer
+langgraph>=0.2.0
+langchain>=0.3.0
+langchain-ollama>=0.2.2
+langchain-core>=0.3.0
+langchain-community>=0.3.0
+langchain-text-splitters>=0.3.0
+
+# RAG layer (Advanced RAG over local docs)
+langchain-chroma>=0.1.4
+chromadb>=0.4.22
+rank-bm25>=0.2.2
+pypdf>=4.0.0
+docx2txt>=0.8
+unstructured>=0.14.0
+
+# Web frontend (FastAPI + the single-page UI in web/)
+fastapi>=0.110
+uvicorn[standard]>=0.29
+python-multipart>=0.0.9
+httpx>=0.27
+
+# Neural TTS for the web UI (server-side Piper -> /api/tts). Standalone + CPU;
+# does NOT require the heavy pipecat/whisper voice stack below. After install,
+# download a voice once, e.g.:  python -m piper.download_voices en_US-ryan-high
+piper-tts>=1.4
+
+# Voice layer (install when ready for phase 2 — the local-mic Pipecat pipeline.
+# Not needed for the web UI, which uses the browser's own speech engine.)
+pipecat-ai[silero,whisper,local]>=0.0.50
+sounddevice>=0.4.6
+numpy>=1.24.0
+
+# Optional
+langsmith>=0.1.0
+python-dotenv>=1.0.0
